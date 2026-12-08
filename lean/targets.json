@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-060449-C9A1-OeisA347855BalaAuxBIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the rational number\n\n$$b(n)=\\frac{(12n+4)!}{(6n+2)!\\,(3n+1)!\\,\\prod_{k=0}^{3n}(3n+3k+4)}$$\n\nBala conjectured that $b(n)$ is an integer for every $n\\ge 0$.",
+          "title": "Bala’s integrality conjecture for the auxiliary ratio b(n) in OEIS A347855",
+          "value": "The assertion identifies an integer cofactor after removing $3^{3n+1}$ from $a(3n+1)$."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义有理数\n\n$$b(n)=\\frac{(12n+4)!}{(6n+2)!\\,(3n+1)!\\,\\prod_{k=0}^{3n}(3n+3k+4)}$$\n\nBala 猜想，对所有 $n\\ge 0$，$b(n)$ 都是整数。",
+          "title": "Bala 关于 OEIS A347855 辅助比值 b(n) 的整性猜想",
+          "value": "该命题说明从 $a(3n+1)$ 除去因子 $3^{3n+1}$ 后，所得的商仍为整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A347855, June 28, 2026 %F block by Peter Bala, first formula a(3*n+1) = 3^(3*n+1) * b(n). See %O 0,2 and %N/%C for the parent sequence.",
+        "path": "README.md",
+        "prior_credit": "Roberto Blanco Gómez’s preprint dated October 16, 2026, Corollary 1.5 and Theorem 1.3(i), implies the assertion. For m = 3n+1 the theorem gives v₃(a(m)) = m + v₃((4m)!/((2m)!m!)) ≥ m, since the factorial quotient is the product of a binomial coefficient and (2m)!/m!. Corollary 1.5 gives a(m) ∈ ℤ, so Bala’s relation yields b(n) ∈ ℤ. TrureTuring’s issue #18692 and PR #21261 record a separate direct proof by factorial divisibility and its Lean formalization.",
+        "revision": "5b0f4fa83d533031fec15c10f287dbe6bc417034",
+        "sha256": "1d7ecfa42131cad3904acc050bab1d30ec7a6cda229668d70bdbd604146ddcc8"
+      },
+      "state": "preparing",
+      "target_digest": "7740c87fad07be5889268d46ccc6eed97af41a823971a36a56f71980d132ec31"
+    }
+  }
 }
