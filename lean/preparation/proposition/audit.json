@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=0 the sole product factor is 4 and the factorial ratio equals 3. For all n the last product factor is 12n+4.",
+      "clause": "auxiliary-ratio",
+      "conclusion": "The rational function named balaAuxiliaryB agrees with the exact OEIS formula at every index.",
+      "definitions": "The numerator and each denominator factor are preserved. Natural factorials and linear factors are cast to Q and the product ranges over 0 through 3n.",
+      "dependencies": "OEIS A347855 revision 31, first signed June 28 formula. The contextual relation to a follows from Gamma recurrence with m=3n+1, which yields the denominator factors m+3j for j=1 through m. Substituting j=k+1 gives the displayed product.",
+      "hypotheses": "Only n in N is required. Every factor 3n+3k+4 is positive.",
+      "nonvacuity": "The denominator never vanishes. The interval of indices always contains k=0.",
+      "quantifiers": "The displayed quotient defines b at each nonnegative integer.",
+      "scope_and_credit": "Bala’s August 2016 note, p. 5 following (11), defines the Gamma parent sequence. Bala’s 2026 OEIS formula defines this auxiliary quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer witness at zero is 3. The proof at larger indices is uniform and has no upper bound.",
+      "clause": "integrality",
+      "conclusion": "Every value of the exact auxiliary quotient is an integer.",
+      "definitions": "Lean expresses membership in the image of Z in Q by an equality between the cast of z and balaAuxiliaryB n.",
+      "dependencies": "Blanco Gómez, DOI 10.5281/zenodo.23426707, Theorem 1.3(i), Corollary 1.5 and Table 1. At m=3n+1 the valuation equals m plus the nonnegative valuation of binomial(4m,2m) times (2m)!/m!. Since a(m) is integral, it is divisible by 3^m, making b(n)=a(m)/3^m integral. Independently, the fixed TrureTuring AuxB.result proves the exact target by factorial divisibility.",
+      "hypotheses": "All natural indices are included. Applying the upstream divisibility result to 3n+1 always satisfies its residue condition.",
+      "nonvacuity": "The pinned source proves factorial divisibility and constructs a witness for every index. The target has no premise containing the requested conclusion.",
+      "quantifiers": "For every n in N there exists an integer z that may depend on n.",
+      "scope_and_credit": "The conjecture is Bala’s June 2026 statement. The written implication is credited to Roberto Blanco Gómez. Loning authored the TrureTuring Lean implementation, with the issue and PR opened by ElonSG.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c7fa57f71357ae4adc1008965cbc386195953185217a0b924d7d57fc095c4c7",
+  "repository": "lean4human/L4H-20261208-060449-C9A1-OeisA347855BalaAuxBIntegrality",
+  "reviewer_operation": "site-review-GIoSB65tVtq72TLeSyj9JO--h_SDuxfWEM2pJKNAFno",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed OEIS formula and the zero offset fix the displayed ratio and the full index domain. The bilingual publication and frozen Lean target preserve the factorial arguments, the rational quotient, the two product endpoints, and integer-valuedness at all natural indices. The June 28 formula is the original b(n) question. The Gamma parent, c(n), the algebraicity statement, and the prime-power congruences are separately located. The October 2026 written implication and the later checked Lean formalization both establish the whole b(n) assertion.",
+  "source_digest": "1d7ecfa42131cad3904acc050bab1d30ec7a6cda229668d70bdbd604146ddcc8",
+  "target_id": "proposition"
+}
